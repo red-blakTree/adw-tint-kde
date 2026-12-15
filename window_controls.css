@@ -1,64 +1,108 @@
-windowcontrols:not(.rewaita-display) > button {
+/* Plasma window decoration buttons.
+ * The SVGs are exported from the current Plasma window decoration theme by
+ * sync-plasma-buttons.sh into ~/.config/gtk-4.0/assets/.
+ * The symbolic GtkImage is hidden and the Plasma artwork is drawn as the
+ * button background so libadwaita buttons match KWin's titlebar buttons.
+ */
+
+windowcontrols:not(.rewaita-display) > button,
+windowcontrols:not(.rewaita-display) > button:hover,
+windowcontrols:not(.rewaita-display) > button:active,
+windowcontrols:not(.rewaita-display) > button:backdrop,
+windowcontrols:not(.rewaita-display) > button:backdrop:hover,
+windowcontrols:not(.rewaita-display) > button:backdrop:active {
     padding: 2px;
-}
-
-windowcontrols:not(.rewaita-display) image:not(:hover) {
+    min-width: 20px;
+    min-height: 20px;
+    border: none;
+    box-shadow: none;
     background-color: transparent;
-}
-
-windowcontrols:not(.rewaita-display) image:hover {
-    background-color: @window_fg_color;
-    color: @window_bg_color;
-}
-
-windowcontrols:not(.rewaita-display) > button.minimize > image {
-    background-image: -gtk-icontheme("adw-expander-arrow-symbolic");
-    transform: rotate(180deg);
-    -gtk-icon-transform: scale(0);
-    background-size: 16px;
     background-position: center;
     background-repeat: no-repeat;
+    background-size: 20px 20px;
 }
 
-windowcontrols:not(.rewaita-display) > button.maximize > image {
-    background-image: -gtk-icontheme("adw-expander-arrow-symbolic");
+windowcontrols:not(.rewaita-display) > button > image {
+    color: transparent;
     -gtk-icon-transform: scale(0);
-    background-size: 16px;
-    background-position: center;
-    background-repeat: no-repeat;
 }
 
-windowcontrols:not(.rewaita-display) > button.close > image:hover {
-    background-color: @error_color;
-    color: @window_bg_color;
+/* Close */
+windowcontrols:not(.rewaita-display) > button.close {
+    background-image: url("assets/close-normal.svg");
+}
+windowcontrols:not(.rewaita-display) > button.close:hover {
+    background-image: url("assets/close-hover.svg");
+}
+windowcontrols:not(.rewaita-display) > button.close:active {
+    background-image: url("assets/close-active.svg");
+}
+windowcontrols:not(.rewaita-display) > button.close:backdrop {
+    background-image: url("assets/close-backdrop-normal.svg");
+}
+windowcontrols:not(.rewaita-display) > button.close:backdrop:hover {
+    background-image: url("assets/close-backdrop-hover.svg");
+}
+windowcontrols:not(.rewaita-display) > button.close:backdrop:active {
+    background-image: url("assets/close-backdrop-active.svg");
 }
 
-windowcontrols:not(.rewaita-display) > button.close > image {
-    transform: scale(1.1);
+/* Minimize */
+windowcontrols:not(.rewaita-display) > button.minimize {
+    background-image: url("assets/minimize-normal.svg");
+}
+windowcontrols:not(.rewaita-display) > button.minimize:hover {
+    background-image: url("assets/minimize-hover.svg");
+}
+windowcontrols:not(.rewaita-display) > button.minimize:active {
+    background-image: url("assets/minimize-active.svg");
+}
+windowcontrols:not(.rewaita-display) > button.minimize:backdrop {
+    background-image: url("assets/minimize-backdrop-normal.svg");
+}
+windowcontrols:not(.rewaita-display) > button.minimize:backdrop:hover {
+    background-image: url("assets/minimize-backdrop-hover.svg");
+}
+windowcontrols:not(.rewaita-display) > button.minimize:backdrop:active {
+    background-image: url("assets/minimize-backdrop-active.svg");
 }
 
-window.maximized > * windowcontrols:not(.rewaita-display) > button.maximize:hover {
-    background-color: @window_fg_color;
-    color: @window_bg_color;
+/* Maximize */
+windowcontrols:not(.rewaita-display) > button.maximize {
+    background-image: url("assets/maximize-normal.svg");
+}
+windowcontrols:not(.rewaita-display) > button.maximize:hover {
+    background-image: url("assets/maximize-hover.svg");
+}
+windowcontrols:not(.rewaita-display) > button.maximize:active {
+    background-image: url("assets/maximize-active.svg");
+}
+windowcontrols:not(.rewaita-display) > button.maximize:backdrop {
+    background-image: url("assets/maximize-backdrop-normal.svg");
+}
+windowcontrols:not(.rewaita-display) > button.maximize:backdrop:hover {
+    background-image: url("assets/maximize-backdrop-hover.svg");
+}
+windowcontrols:not(.rewaita-display) > button.maximize:backdrop:active {
+    background-image: url("assets/maximize-backdrop-active.svg");
 }
 
-window.maximized > * windowcontrols:not(.rewaita-display) > button.maximize {
-    border-radius: 100%;
-    margin: 3px 0;
+/* Maximize (window maximized) */
+.maximized windowcontrols:not(.rewaita-display) > button.maximize {
+    background-image: url("assets/maximized-normal.svg");
 }
-
-window.maximized > * windowcontrols:not(.rewaita-display) > button.maximize > image:hover {
-    background-color: transparent;
+.maximized windowcontrols:not(.rewaita-display) > button.maximize:hover {
+    background-image: url("assets/maximized-hover.svg");
 }
-
-window.maximized > * windowcontrols:not(.rewaita-display) > button.maximize:hover > image {
-    box-shadow: inset 0 0 0 3px @window_bg_color;
+.maximized windowcontrols:not(.rewaita-display) > button.maximize:active {
+    background-image: url("assets/maximized-active.svg");
 }
-
-window.maximized > * windowcontrols:not(.rewaita-display) > button.maximize > image {
-    background-image: none;
-    box-shadow: inset 0 0 0 3px @window_fg_color;
-    border-radius: 1px;
-    color: @window_fg_color;
-    transform: rotate(45deg) scale(0.5);
+.maximized windowcontrols:not(.rewaita-display) > button.maximize:backdrop {
+    background-image: url("assets/maximized-backdrop-normal.svg");
+}
+.maximized windowcontrols:not(.rewaita-display) > button.maximize:backdrop:hover {
+    background-image: url("assets/maximized-backdrop-hover.svg");
+}
+.maximized windowcontrols:not(.rewaita-display) > button.maximize:backdrop:active {
+    background-image: url("assets/maximized-backdrop-active.svg");
 }

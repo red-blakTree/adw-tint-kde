@@ -1,0 +1,13 @@
+/* Fallback button size. sync-plasma-buttons.sh overwrites this file with the
+ * size of the active Plasma window decoration. */
+windowcontrols:not(.rewaita-display) > button,
+windowcontrols:not(.rewaita-display) > button:hover,
+windowcontrols:not(.rewaita-display) > button:active,
+windowcontrols:not(.rewaita-display) > button:backdrop,
+windowcontrols:not(.rewaita-display) > button:backdrop:hover,
+windowcontrols:not(.rewaita-display) > button:backdrop:active {
+    padding: 0;
+    min-width: 20px;
+    min-height: 20px;
+    background-size: 20px 20px;
+}

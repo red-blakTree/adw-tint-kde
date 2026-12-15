@@ -6,6 +6,7 @@
 
 @import 'colors.css';
 @import url("window_controls.css");
+@import url("plasma_button_size.css");
 
 /* Accent color, from Plasma's selected/accent color. */
 @define-color ctp_accent @theme_selected_bg_color_breeze;
