@@ -29,7 +29,7 @@ windowcontrols:not(.rewaita-display) > button.maximize > image {
 }
 
 windowcontrols:not(.rewaita-display) > button.close > image:hover {
-    background-color: @red_1;
+    background-color: @error_color;
     color: @window_bg_color;
 }
 
